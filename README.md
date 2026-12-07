@@ -1,5 +1,5 @@
 # UK Road Collision Analytics
-[![CI](https://github.com/maryam843/uk-road-accident-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/maryam843/uk-road-accident-analytics/actions/workflows/ci.yml)
+[![CI](https://github.com/maryam843/uk-road-collision-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/maryam843/uk-road-collision-analytics/actions/workflows/ci.yml)
 
 Analysis of 2,287,427 police-reported injury road collisions in Great Britain (2005 to 2019) on official Department for Transport data: totals reconciled exactly with the published figures, hotspots re-ranked by risk per vehicle-km, and a severity model scored against honest baselines.
 
@@ -70,8 +70,8 @@ LightGBM beats logistic regression by +0.0079 PR-AUC (paired bootstrap CI +0.006
 Python 3.11. The full run needs about 2.6 GB of disk for data, at least 4.5 GB of RAM (notebook 04 peaks at 4.14 GiB) and about 35 minutes on 4 CPU cores. No GPU.
 
 ```bash
-git clone https://github.com/maryam843/uk-road-accident-analytics.git
-cd uk-road-accident-analytics
+git clone https://github.com/maryam843/uk-road-collision-analytics.git
+cd uk-road-collision-analytics
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt jupyter==1.1.1
 ```
@@ -99,7 +99,7 @@ Notebook 00 needs the Kaggle CSV at `DATA_DIR/kaggle/ukroadaccident.csv`, suppli
 ## Repo structure
 
 ```text
-uk-road-accident-analytics/
+uk-road-collision-analytics/
 ├── .github/workflows/ci.yml   install, ruff check, pytest on Python 3.11
 ├── src/                       download, clean, features, evaluate, spatial, traffic, dashboard exports
 ├── notebooks/                 00 to 08, executed with outputs saved
