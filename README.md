@@ -62,6 +62,22 @@ done
 
 Notebook 00 needs the Kaggle CSV at `DATA_DIR/kaggle/ukroadaccident.csv`, supplied by hand; without it, its cells skip with a message.
 
+## Repo structure
+
+```text
+uk-road-collision-analytics/
+├── .github/workflows/ci.yml   install, ruff check, pytest on Python 3.11
+├── src/                       download, clean, features, evaluate, spatial, traffic
+├── notebooks/                 00 to 08, executed with outputs saved
+├── tests/                     pytest suite on synthetic fixtures (tests/fixtures/)
+├── reports/figures/           PNG figures from the notebooks
+├── reports/results/           small result files from notebooks 00, 03 and 07
+├── reports/*.html             2 interactive folium maps
+├── data/README.md             where raw and processed data go (nothing committed)
+├── DATA_LICENSE.md            OGL v3.0 attribution for the DfT data
+└── LICENSE                    MIT licence for the code
+```
+
 ## Licence and credits
 
 - Code: MIT licence, see [LICENSE](LICENSE).
