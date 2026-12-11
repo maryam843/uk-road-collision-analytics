@@ -23,10 +23,7 @@ RAW_DIR: Path = DATA_DIR / "raw"
 PROCESSED_DIR: Path = DATA_DIR / "processed"
 KAGGLE_DIR: Path = DATA_DIR / "kaggle"
 FIGURES_DIR: Path = Path(os.environ.get("FIGURES_DIR", REPO_ROOT / "reports" / "figures"))
-DASHBOARD_DATA_DIR: Path = Path(
-    os.environ.get("DASHBOARD_DATA_DIR", REPO_ROOT / "dashboard" / "data")
-)
-# Small result files written by notebooks 00, 03 and 07 and read by src/dashboard_exports.py.
+# Small result files written by notebooks 00, 03 and 07.
 RESULTS_DIR: Path = REPO_ROOT / "reports" / "results"
 
 RANDOM_STATE: int = 42
@@ -103,7 +100,6 @@ MONTHLY_PARQUET = "monthly_collisions_2005_2019.parquet"
 YEARLY_PARQUET = "yearly_aggregates_2005_2019.parquet"
 CLEAN_LOG_FILE = "CLEAN_LOG.json"
 
-DASHBOARD_MAX_BYTES: int = 5 * 1024 * 1024
 
 CHUNKSIZE: int = 500_000
 

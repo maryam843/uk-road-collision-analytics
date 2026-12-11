@@ -3,7 +3,6 @@
 from pathlib import Path
 
 import pandas as pd
-import pytest
 
 from src import clean, config
 
@@ -22,7 +21,7 @@ def test_display_path_is_repo_relative(tmp_path: Path) -> None:
     assert config.display_path(tmp_path) == str(tmp_path)
 
 
-def test_clean_run_on_tiny_fixture(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_clean_run_on_tiny_fixture(tmp_path: Path) -> None:
     """``clean.run`` end to end on 300 synthetic collisions; no downloads, nothing written to the repo."""
     raw = tmp_path / "raw"
     raw.mkdir()
@@ -31,7 +30,6 @@ def test_clean_run_on_tiny_fixture(tmp_path: Path, monkeypatch: pytest.MonkeyPat
     casualties = pd.read_csv(FIXTURES / "casualties_fixture.csv", dtype=str)
     casualties.to_csv(raw / config.CASUALTY_RAW_FILE, index=False)
     pd.read_csv(FIXTURES / "data_guide_codes.csv").to_excel(raw / config.DATA_GUIDE_RAW_FILE, index=False)
-    monkeypatch.setattr(config, "DASHBOARD_DATA_DIR", tmp_path / "dashboard")
 
     log = clean.run(data_dir=tmp_path, chunksize=100)
 
@@ -45,5 +43,4 @@ def test_clean_run_on_tiny_fixture(tmp_path: Path, monkeypatch: pytest.MonkeyPat
     assert cas["collision_index"].isin(coll["collision_index"]).all()
     assert monthly["collisions"].sum() == len(coll)
     assert (processed / config.CLEAN_LOG_FILE).exists()
-    assert len(log["dashboard_csv_bytes"]) == 7
-    assert sorted(p.name for p in (tmp_path / "dashboard").iterdir()) == sorted(log["dashboard_csv_bytes"])
+    assert set(log) == {"collisions", "casualties", "excluded_fields"}
